@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.gestionraciones.controlador.PrimaryController" 
+      spacing="10" style="-fx-background-color: #ecf0f1;">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <HBox alignment="CENTER" style="-fx-background-color: #2c3e50; -fx-background-radius: 5;">
+        <padding>
+            <Insets top="15" bottom="15"/>
+        </padding>
+        <Label text="Sistema de Gestión de Raciones - CRUD" textFill="white">
+            <font>
+                <Font name="System Bold" size="24"/>
+            </font>
+        </Label>
+    </HBox>
+    
+    <HBox spacing="20">
+        <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 5; -fx-padding: 15;">
+            <Label text="Formulario de Ración" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+            
+            <GridPane hgap="10" vgap="10">
+                <Label text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtId" promptText="Ej: 0.1" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+                
+                <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtNombre" promptText="Nombre de la ración" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+                
+                <Label text="Calorías:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtCalorias" promptText="Ej: 500" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="200"/>
+                
+                <Label text="Categoría:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtCategoria" promptText="Ej: Desayuno" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="200"/>
+                
+                <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextArea fx:id="txtDescripcion" promptText="Descripción detallada" 
+                          GridPane.columnIndex="1" GridPane.rowIndex="4" 
+                          prefWidth="200" prefHeight="60" wrapText="true"/>
+            </GridPane>
+            
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Agregar" onAction="#agregar" 
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" 
+                        prefWidth="80"/>
+                <Button text="Buscar" onAction="#buscar" 
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" 
+                        prefWidth="80"/>
+                <Button text="Actualizar" onAction="#actualizar" 
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;" 
+                        prefWidth="80"/>
+                <Button text="Eliminar" onAction="#eliminar" 
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;" 
+                        prefWidth="80"/>
+            </HBox>
+            
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Listar" onAction="#listar" 
+                        style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold;" 
+                        prefWidth="80"/>
+                <Button text="Limpiar" onAction="#limpiar" 
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold;" 
+                        prefWidth="80"/>
+            </HBox>
+            
+            <Button text="Ir a Secundaria" onAction="#switchToSecondary" 
+                    style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
+        </VBox>
+        
+        <VBox spacing="10" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 5; -fx-padding: 15;">
+            <Label text="Lista de Raciones" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+            <TableView fx:id="tableRaciones" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+                    <TableColumn fx:id="colCalorias" text="Calorías" prefWidth="80"/>
+                    <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>
